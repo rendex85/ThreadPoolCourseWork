@@ -79,7 +79,7 @@ class ThreadPool:
             try:
                 result = task.execute()
             except BaseException as exc:
-                # одна задача не убивает Worker.
+                # одна задача не убивает воркер
                 error = exc
             finally:
                 # сначала публикуем результат потом отмечаем задачу завершённой
@@ -91,7 +91,7 @@ class ThreadPool:
                         self._failed += 1
                     if self._pending == 0:
                         self._all_done.notify_all()
-            # освобождаем вне блокировок.
+            # удаляем объекты после окончания работы
             del task, result, error
 
     def _require_external_thread(self):

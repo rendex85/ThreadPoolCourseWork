@@ -55,7 +55,6 @@ class Future:
         with self._condition:
             self._wait(timeout)
             result, error = self._result, self._error
-        # Не бросаем пользовательское исключение под блокировкой.
         if error is not None:
             raise error
         return result
