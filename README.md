@@ -10,7 +10,9 @@ python main.py --workers 8 --tasks 1000000      # миллион задач; 8 �
 
 ## API
 
-``` python
+```
+
+```python
 from thread_pool import ThreadPool
 
 with ThreadPool(4) as pool:
